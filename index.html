@@ -3,60 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>苏州每日成交</title>
+<title>苏州住宅</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#1d3342;--ink2:#2c4a5e;--moon:#f4f2ec;--card:#fffdf8;--line:#e3ddd0;--gold:#b08d4f;--mut:#7a8691;--up:#b23a2e;--down:#2e7d5b;--txt:#26313a}
-body{margin:0;background:var(--moon);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:78px}
-header{background:linear-gradient(160deg,#24455c,var(--ink));color:#f4f2ec;padding:20px 18px 16px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-family:"Songti SC","SimSun",serif;font-size:24px;letter-spacing:3px;font-weight:700}
-header .sub{margin-top:5px;font-size:12.5px;color:#b9c6cf;letter-spacing:1px}
-header .ver{float:right;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;font-size:11.5px}
+:root{--ink:#17352e;--ink2:#1f4a3e;--moon:#f5f2ea;--card:#fffdf8;--line:#e4ddcd;--gold:#b08d4f;--gold2:#c9a86a;--mut:#7d8579;--up:#b23a2e;--down:#2e7d5b;--txt:#26302b;--red:#8c2f26}
+body{margin:0;background:var(--moon);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:82px}
+header{background:linear-gradient(160deg,#21503f,var(--ink));color:#f5f2ea;padding:20px 18px 17px;position:sticky;top:0;z-index:5}
+header .seal{display:inline-flex;width:34px;height:34px;border:1.5px solid var(--gold2);border-radius:8px;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:19px;color:#e8d5a8;vertical-align:-9px;margin-right:10px}
+header h1{display:inline;margin:0;font-family:"Songti SC","SimSun",serif;font-size:25px;letter-spacing:5px;font-weight:700}
+header .sub{margin-top:7px;font-size:12.5px;color:#b7c8bc;letter-spacing:2px}
+header .ver{float:right;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;font-size:11.5px;margin-top:6px}
 main{padding:14px 14px 6px;max-width:640px;margin:0 auto}
 .page{display:none}.page.on{display:block}
-.seg{display:flex;background:#e9e4d8;border-radius:999px;padding:4px;margin:2px 0 14px}
-.seg button{flex:1;border:0;background:transparent;padding:9px 0;font-size:15px;border-radius:999px;color:#6b7680;min-height:42px}
-.seg button.on{background:var(--ink);color:#f4f2ec;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(29,51,66,.05)}
-.card h2{margin:0 0 4px;font-family:"Songti SC","SimSun",serif;font-size:17px;color:var(--ink);border-left:3px solid var(--gold);padding-left:9px;letter-spacing:1px}
-.card .note{font-size:12px;color:var(--mut);line-height:1.65}
+.seg{display:flex;background:#e9e3d3;border-radius:999px;padding:4px;margin:2px 0 14px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 0;font-size:15px;border-radius:999px;color:#6f7768;min-height:42px}
+.seg button.on{background:var(--ink);color:#f5f2ea;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(23,53,46,.06)}
+.card h2{margin:0 0 6px;font-family:"Songti SC","SimSun",serif;font-size:17px;color:var(--ink);border-left:3px solid var(--gold);padding-left:9px;letter-spacing:1px}
+.card .note{font-size:12px;color:var(--mut);line-height:1.7}
+.read{font-size:15.5px;line-height:1.85;color:var(--txt)}
+.read b{color:var(--ink)}
 .duo{display:flex;gap:12px}
 .duo .card{flex:1;margin-bottom:14px}
 .klabel{font-size:13px;color:var(--mut);letter-spacing:2px}
 .big{font-size:40px;font-weight:700;color:var(--ink);line-height:1.15;margin:4px 0 2px}
 .big small{font-size:15px;color:var(--mut);font-weight:400}
-.meta{font-size:12.5px;color:#5c6873;line-height:1.7}
+.meta{font-size:12.5px;color:#5c665e;line-height:1.75}
 .chg-up{color:var(--up);font-weight:600}.chg-down{color:var(--down);font-weight:600}
-.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:0}
+.ratio{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0 8px;font-size:12px;color:#fff}
+.ratio .rn{background:linear-gradient(90deg,#2c5f4c,#1f4a3e);display:flex;align-items:center;justify-content:center;min-width:56px}
+.ratio .ru{background:linear-gradient(90deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;min-width:56px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px;border-bottom:1px solid var(--line)}
 .barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.barval{font-size:10.5px;color:#5c6873;margin-bottom:3px;white-space:nowrap}
-.bar{width:72%;max-width:34px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#3d647f,var(--ink))}
-.bar.alt{background:linear-gradient(180deg,#c9a86a,var(--gold))}
+.barval{font-size:10.5px;color:#5c665e;margin-bottom:3px;white-space:nowrap}
+.bar{width:72%;max-width:34px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#35705a,var(--ink2))}
+.bar.alt{background:linear-gradient(180deg,#d3b578,var(--gold))}
 .barlab{font-size:10.5px;color:var(--mut);margin-top:6px;text-align:center;line-height:1.3}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-td,th{padding:9px 4px;border-bottom:1px solid #efe9dc;text-align:right}
+td,th{padding:9px 4px;border-bottom:1px solid #efe9da;text-align:right}
 td:first-child,th:first-child{text-align:left}
 th{color:var(--mut);font-weight:500;font-size:12px}
 .regiontabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.regiontabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffdf8;padding:9px 18px;border-radius:12px;font-size:15px;color:#5c6873;min-height:44px}
-.regiontabs button.on{background:#8c2f26;border-color:#8c2f26;color:#fff;font-weight:600}
-.rankcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(29,51,66,.05)}
+.regiontabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffdf8;padding:9px 18px;border-radius:12px;font-size:15px;color:#5c665e;min-height:44px}
+.regiontabs button.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.search{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:12px;color:var(--txt)}
+.rankcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(23,53,46,.06)}
 .rankhead{display:flex;align-items:center;gap:12px}
 .rankbadge{width:40px;height:40px;border-radius:10px;background:#efe6d2;color:#8a6d35;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .rankbadge.top{background:linear-gradient(150deg,#d8bc82,#b08d4f);color:#fff}
 .rankname{font-size:19px;font-weight:700;color:var(--ink)}
 .rankarea{font-size:12.5px;color:var(--mut);margin-top:2px}
-.share{margin-left:auto;border:1px solid var(--gold);color:#8a6d35;background:transparent;border-radius:9px;padding:7px 16px;font-size:13.5px;min-height:38px}
-.rankmetrics{display:flex;border-top:1px solid #efe9dc;margin-top:13px;padding-top:12px}
+.rankbtns{margin-left:auto;display:flex;gap:8px}
+.share{border:1px solid var(--gold);color:#8a6d35;background:transparent;border-radius:9px;padding:7px 14px;font-size:13.5px;min-height:38px}
+.star{border:1px solid var(--line);color:#b9b2a0;background:transparent;border-radius:9px;padding:7px 11px;font-size:16px;min-height:38px;line-height:1}
+.star.on{color:var(--gold);border-color:var(--gold);background:#faf3e0}
+.rankmetrics{display:flex;border-top:1px solid #efe9da;margin-top:13px;padding-top:12px}
 .rankmetrics div{flex:1;text-align:center}
 .rankmetrics b{display:block;font-size:18px;color:var(--ink)}
 .rankmetrics span{font-size:11.5px;color:var(--mut)}
 .empty{text-align:center;color:var(--mut);padding:34px 10px;font-size:14px;line-height:1.8}
-.btn{display:block;width:100%;border:0;background:var(--ink);color:#f4f2ec;padding:14px;border-radius:13px;font-size:15.5px;min-height:50px}
+.btn{display:block;width:100%;border:0;background:var(--ink);color:#f5f2ea;padding:14px;border-radius:13px;font-size:15.5px;min-height:50px}
+.btn.gold{background:linear-gradient(150deg,#c2a05e,#a8843f)}
+.btn+.btn{margin-top:10px}
+.fresh{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid #efe9da}
+.fresh span{color:var(--mut)}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;background:transparent;padding:8px 0 7px;font-size:12px;color:#7a8691;min-height:58px;position:relative}
+nav button{flex:1;border:0;background:transparent;padding:8px 0 7px;font-size:12px;color:#7d8579;min-height:58px;position:relative}
 nav button svg{display:block;margin:0 auto 3px}
-nav button.on{color:#8c2f26;font-weight:600}
+nav button.on{color:var(--red);font-weight:600}
 nav button.on:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
 .monthrow{display:flex;justify-content:space-between;align-items:center}
 .monthrow .m{font-size:20px;font-weight:700;color:var(--ink)}
@@ -64,22 +78,22 @@ nav button.on:before{content:"";position:absolute;top:0;left:30%;right:30%;heigh
 </head>
 <body>
 <header>
-  <span class="ver" id="verPill">内容 v1</span>
-  <h1>苏州每日成交</h1>
-  <div class="sub">新房网签 · 二手成交 · 热门小区</div>
+  <span class="ver" id="verPill">内容 v2</span>
+  <span class="seal">住</span><h1>苏州住宅</h1>
+  <div class="sub">苏州新房 · 二手房成交数据</div>
 </header>
 <main>
   <section class="page on" id="p-home"></section>
   <section class="page" id="p-new"></section>
   <section class="page" id="p-used"></section>
   <section class="page" id="p-hot"></section>
+  <section class="page" id="p-fav"></section>
 </main>
 <nav id="tabbar"></nav>
 <script>
 /* ===== 数据区：每日更新只改这个对象 ===== */
 const DEAL_DATA = {
   updatedAt: "2026-12-26",
-  // 每日序列（房天下苏州网签日报口径，滚动保留近30日；最新公开单日为12-01，昨日数据待每日任务补齐）
   daily: [
     {date:"11-22", label:"11/22", newUnits:18,  newArea:2304.9,  usedUnits:25,  usedArea:null},
     {date:"11-24", label:"11/24", newUnits:63,  newArea:8907.5,  usedUnits:266, usedArea:null},
@@ -88,19 +102,16 @@ const DEAL_DATA = {
     {date:"12-01", label:"12/01", newUnits:62,  newArea:9647.6,  usedUnits:224, usedArea:26256.7, newChg:-49.6, usedChg:-31.3}
   ],
   dailyNote: "单日为房天下苏州网签日报口径；12-02 之后单日数据公开渠道暂未抓到，每日 09:40 自动补齐，不编造。",
-  // 周度序列（安易胜口径，源头苏州市房地产市场和交易管理中心网签，市区六区）
   weekly: [
     {label:"11月第2周", range:"11/02-11/08", newUnits:305, newArea:43600, usedUnits:1513, usedArea:164600},
     {label:"11月第3周", range:"11/09-11/15", newUnits:376, newArea:61300, usedUnits:1419, usedArea:158100},
     {label:"11月第4周", range:"11/23-11/29", newUnits:452, newArea:64600, usedUnits:1460, usedArea:161400}
   ],
   weeklyNote: "周度为安易胜汇总的官方网签口径（市区六区）。12月第2周苏州二手同比 +43.5%（安易胜），该周套数明细在图片榜单中、未纳入序列，待每日任务补齐。",
-  // 月度（双口径并列，不混用）
   monthly: [
     {label:"2026年11月", aysNew:1755, aysUsed:6207, fangNew:1484, fangNewArea:215000, fangUsed:5178, fangUsedArea:575000, fangUsedPrice:20978}
   ],
-  decProgress: {usedCum:2843, usedCumNote:"12月二手网签累计（冰山指数口径，截至约12月中旬，同比+37%）", listings:"约8.1万套", listingsNote:"市区二手挂牌量（冰山指数转述，12月）", listPrice:23774, listPriceNote:"苏州二手挂牌均价 元/㎡（房天下研究院，12月第3周，环比-0.06%）"},
-  // 热门小区（月度，来源：用户截图 2026年12月）
+  decProgress: {usedCum:2843, usedCumNote:"12月二手网签累计（冰山指数口径，截至约12月中旬，同比+37%）", usedCumYoY:37, listings:81000, listingsLabel:"约8.1万套", listingsNote:"市区二手挂牌量（冰山指数转述，12月）", listPrice:23774, listPriceNote:"苏州二手挂牌均价 元/㎡（房天下研究院，12月第3周，环比-0.06%）"},
   hotMonth: "2026年12月",
   hot: {
     "园区": [], "新区": [
@@ -117,10 +128,33 @@ const DEAL_DATA = {
 
 const $=s=>document.querySelector(s);
 const fmt=n=>n==null?"—":Number(n).toLocaleString("zh-CN");
-const chg=v=>v==null?"":(v>=0?'<span class="chg-up">↑ '+v+'%</span>':'<span class="chg-down">↓ '+Math.abs(v)+'%</span>');
-let dim="day"; // day | week | month
+const chg=v=>v==null?"—":(v>=0?'<span class="chg-up">↑ '+v+'%</span>':'<span class="chg-down">↓ '+Math.abs(v)+'%</span>');
+let dim="day";
 let hotRegion="新区";
+let hotQuery="";
 let scrollPos={};
+
+/* 关注清单：原生存储桥优先，网页预览用 localStorage */
+function loadFavs(){
+  try{
+    if(window.AndroidBridge&&AndroidBridge.getStore){
+      const s=AndroidBridge.getStore("fav_communities");
+      return s?JSON.parse(s):[];
+    }
+  }catch(e){}
+  try{return JSON.parse(localStorage.getItem("fav_communities")||"[]");}catch(e){return[];}
+}
+function saveFavs(list){
+  const s=JSON.stringify(list);
+  try{if(window.AndroidBridge&&AndroidBridge.setStore){AndroidBridge.setStore("fav_communities",s);return;}}catch(e){}
+  try{localStorage.setItem("fav_communities",s);}catch(e){}
+}
+let favs=loadFavs();
+function isFav(name){return favs.indexOf(name)>=0;}
+function toggleFav(name){
+  if(isFav(name))favs=favs.filter(x=>x!==name);else favs.push(name);
+  saveFavs(favs);renderHot();renderFav();
+}
 
 function segHTML(){
   return '<div class="seg">'+[["day","每日"],["week","周度"],["month","月度"]].map(([k,t])=>
@@ -133,120 +167,204 @@ function bars(series,key,alt){
     '<div class="barwrap"><div class="barval">'+fmt(d[key])+'</div><div class="bar'+(alt?" alt":"")+'" style="height:'+Math.max(4,Math.round((d[key]||0)/max*112))+'px"></div></div>').join("")+'</div>'
     +'<div style="display:flex;gap:6px">'+series.map(d=>'<div class="barlab" style="flex:1">'+d.label+'</div>').join("")+'</div>';
 }
-function latestCards(){
+function pctChg(cur,prev){return prev?Math.round((cur/prev-1)*1000)/10:null;}
+function ratioBar(newU,usedU,label){
+  const total=newU+usedU;if(!total)return "";
+  const np=Math.round(newU/total*100),up=100-np;
+  return '<div class="card"><h2>成交结构 · '+label+'</h2>'
+    +'<div class="ratio"><div class="rn" style="width:'+np+'%">新房 '+np+'%</div>'
+    +'<div class="ru" style="width:'+up+'%">二手 '+up+'%</div></div>'
+    +'<div class="note">新房 '+fmt(newU)+' 套 / 二手 '+fmt(usedU)+' 套，二手约为新房的 '+(newU?(usedU/newU).toFixed(1):"—")+' 倍。</div></div>';
+}
+function duoCards(){
   if(dim==="day"){
     const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
     return '<div class="duo">'
-      +'<div class="card"><div class="klabel">新房 · '+d.label+'</div><div class="big">'+d.newUnits+'<small> 套</small></div><div class="meta">成交面积 '+fmt(d.newArea)+' ㎡<br>环比昨日 '+chg(d.newChg)+'</div></div>'
-      +'<div class="card"><div class="klabel">二手房 · '+d.label+'</div><div class="big">'+d.usedUnits+'<small> 套</small></div><div class="meta">成交面积 '+fmt(d.usedArea)+' ㎡<br>环比昨日 '+chg(d.usedChg)+'</div></div></div>'
-      +'<div class="card"><h2>近14日走势（已录入单日）</h2><div class="note">新房（蓝）与二手（金）分开看量级</div>'
+      +'<div class="card"><div class="klabel">新房 · '+d.label+'</div><div class="big">'+d.newUnits+'<small> 套</small></div><div class="meta">成交面积 '+fmt(d.newArea)+' ㎡<br>环比昨日 '+chg(d.newChg)+' · 同比 —</div></div>'
+      +'<div class="card"><div class="klabel">二手房 · '+d.label+'</div><div class="big">'+d.usedUnits+'<small> 套</small></div><div class="meta">成交面积 '+fmt(d.usedArea)+' ㎡<br>环比昨日 '+chg(d.usedChg)+' · 同比 —</div></div></div>'
+      +ratioBar(d.newUnits,d.usedUnits,d.label+" 单日");
+  }
+  if(dim==="week"){
+    const w=DEAL_DATA.weekly,last=w[w.length-1],prev=w[w.length-2];
+    return '<div class="duo">'
+      +'<div class="card"><div class="klabel">新房 · '+last.label+'</div><div class="big">'+last.newUnits+'<small> 套</small></div><div class="meta">'+last.range+'<br>环比上周 '+chg(pctChg(last.newUnits,prev&&prev.newUnits))+' · 同比 —</div></div>'
+      +'<div class="card"><div class="klabel">二手房 · '+last.label+'</div><div class="big">'+fmt(last.usedUnits)+'<small> 套</small></div><div class="meta">'+last.range+'<br>环比上周 '+chg(pctChg(last.usedUnits,prev&&prev.usedUnits))+' · 12月第2周同比 '+chg(43.5)+'</div></div></div>'
+      +ratioBar(last.newUnits,last.usedUnits,last.label);
+  }
+  const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
+  return '<div class="duo">'
+    +'<div class="card"><div class="klabel">新房 · '+m.label+'</div><div class="big">'+fmt(m.aysNew)+'<small> 套</small></div><div class="meta">安易胜网签口径<br>房天下口径 '+fmt(m.fangNew)+' 套 / 21.5万㎡<br>环比上月 — · 同比 —</div></div>'
+    +'<div class="card"><div class="klabel">二手房 · '+m.label+'</div><div class="big">'+fmt(m.aysUsed)+'<small> 套</small></div><div class="meta">安易胜网签口径<br>房天下过户口径 '+fmt(m.fangUsed)+' 套 / 57.5万㎡<br>环比上月 — · 同比 —</div></div></div>'
+    +ratioBar(m.aysNew,m.aysUsed,m.label+"（安易胜口径）");
+}
+function trendCard(){
+  if(dim==="day"){
+    return '<div class="card"><h2>近14日走势（已录入单日）</h2><div class="note">新房（绿）与二手（金）分开看量级</div>'
       +bars(DEAL_DATA.daily,"newUnits",false)+bars(DEAL_DATA.daily,"usedUnits",true)
       +'<div class="note" style="margin-top:10px">'+DEAL_DATA.dailyNote+'</div></div>';
   }
   if(dim==="week"){
-    const w=DEAL_DATA.weekly,last=w[w.length-1],prev=w[w.length-2];
-    const nc=prev?Math.round((last.newUnits/prev.newUnits-1)*1000)/10:null;
-    const uc=prev?Math.round((last.usedUnits/prev.usedUnits-1)*1000)/10:null;
-    return '<div class="duo">'
-      +'<div class="card"><div class="klabel">新房 · '+last.label+'</div><div class="big">'+last.newUnits+'<small> 套</small></div><div class="meta">'+last.range+'<br>环比上周 '+chg(nc)+'</div></div>'
-      +'<div class="card"><div class="klabel">二手房 · '+last.label+'</div><div class="big">'+fmt(last.usedUnits)+'<small> 套</small></div><div class="meta">'+last.range+'<br>环比上周 '+chg(uc)+'</div></div></div>'
-      +'<div class="card"><h2>近8周走势（已录入周）</h2><div class="note">新房（蓝）/ 二手（金）</div>'
+    const w=DEAL_DATA.weekly;
+    return '<div class="card"><h2>近8周走势（已录入周）</h2><div class="note">新房（绿）/ 二手（金）</div>'
       +bars(w.map(x=>({label:x.label.replace("11月",""),newUnits:x.newUnits})),"newUnits",false)
       +bars(w.map(x=>({label:x.label.replace("11月",""),usedUnits:x.usedUnits})),"usedUnits",true)
       +'<div class="note" style="margin-top:10px">'+DEAL_DATA.weeklyNote+'</div></div>';
   }
   const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
-  return '<div class="duo">'
-    +'<div class="card"><div class="klabel">新房 · '+m.label+'</div><div class="big">'+fmt(m.aysNew)+'<small> 套</small></div><div class="meta">安易胜口径（官方网签汇总）<br>房天下口径 '+fmt(m.fangNew)+' 套 / 21.5万㎡</div></div>'
-    +'<div class="card"><div class="klabel">二手房 · '+m.label+'</div><div class="big">'+fmt(m.aysUsed)+'<small> 套</small></div><div class="meta">安易胜口径<br>房天下过户口径 '+fmt(m.fangUsed)+' 套 / 57.5万㎡</div></div></div>'
-    +'<div class="card"><h2>双口径说明</h2><div class="note">安易胜为网签汇总口径，房天下为成交/过户统计口径，两者统计时点不同，数字并列呈现、不混用。环比上月待12月整月数据发布后补齐。</div></div>';
+  return '<div class="card"><h2>双口径说明</h2><div class="note">安易胜为网签汇总口径，房天下为成交/过户统计口径，两者统计时点不同，数字并列呈现、不混用。环比上月待12月整月数据发布后补齐。</div>'
+    +'<table><tr><th>口径</th><th>新房</th><th>二手</th></tr>'
+    +'<tr><td>安易胜（网签汇总）</td><td>'+fmt(m.aysNew)+' 套</td><td>'+fmt(m.aysUsed)+' 套</td></tr>'
+    +'<tr><td>房天下（成交/过户）</td><td>'+fmt(m.fangNew)+' 套</td><td>'+fmt(m.fangUsed)+' 套</td></tr></table></div>';
 }
-function sourceCard(){
-  return '<div class="card"><h2>口径与来源</h2><div class="note">'
-    +'源头：苏州市房地产市场和交易管理中心网签公开信息，统计范围市区六区（姑苏、吴中、高新、相城、园区、吴江）。<br>'
-    +'每日：房天下苏州网签日报；周/月：安易胜楼市数据汇总；交叉验证：克而瑞苏州、贝壳、冰山指数。<br>'
-    +'网签存在备案滞后，单日波动大，建议结合周均量判断。数据更新于 '+DEAL_DATA.updatedAt+'，每日 09:40 自动更新。'
-    +'</div></div>'
-    +'<div class="card"><h2>联网更新</h2><div class="note" id="updInfo">内容版本检查中…</div>'
-    +'<button class="btn" style="margin-top:12px" onclick="manualUpdate()">检查更新</button></div>';
+function marketRead(){
+  const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
+  const w=DEAL_DATA.weekly,last=w[w.length-1],prev=w[w.length-2];
+  const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
+  const mult=(d.usedUnits/d.newUnits).toFixed(1);
+  const wnc=pctChg(last.newUnits,prev.newUnits),wuc=pctChg(last.usedUnits,prev.usedUnits);
+  return '<div class="card"><h2>行情速读</h2><div class="read">'
+    +'最近单日（'+d.label+'，房天下网签）新房 <b>'+d.newUnits+' 套</b>、二手 <b>'+d.usedUnits+' 套</b>，二手约为新房的 <b>'+mult+' 倍</b>，存量房仍是成交主力。<br>'
+    +'最近周（'+last.label+'）新房 '+last.newUnits+' 套（环比 '+chg(wnc)+'）、二手 '+fmt(last.usedUnits)+' 套（环比 '+chg(wuc)+'）。<br>'
+    +m.label+'安易胜口径新房 '+fmt(m.aysNew)+' 套、二手 '+fmt(m.aysUsed)+' 套；12月二手累计网签 '+fmt(DEAL_DATA.decProgress.usedCum)+' 套，同比 '+chg(DEAL_DATA.decProgress.usedCumYoY)+'（冰山指数口径）。'
+    +'</div><div class="note" style="margin-top:8px">速读由下方数据自动计算，口径见各卡标注；单日波动大，结合周均量判断。</div></div>';
+}
+function digestCard(){
+  const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
+  const months=(DEAL_DATA.decProgress.listings/m.aysUsed).toFixed(1);
+  return '<div class="card"><h2>二手去化周期估算</h2>'
+    +'<div class="big">'+months+'<small> 个月</small></div>'
+    +'<div class="meta">挂牌量 '+DEAL_DATA.decProgress.listingsLabel+' ÷ '+m.label+'二手成交 '+fmt(m.aysUsed)+' 套/月（安易胜口径）<br>'
+    +'挂牌均价 '+fmt(DEAL_DATA.decProgress.listPrice)+' 元/㎡（房天下研究院12月第3周）</div>'
+    +'<div class="note" style="margin-top:8px">估算值，非官方数据；挂牌量为冰山指数转述口径，成交量随月份波动，去化周期随之变化。</div></div>';
+}
+function freshCard(){
+  const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
+  const w=DEAL_DATA.weekly[DEAL_DATA.weekly.length-1];
+  const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
+  return '<div class="card"><h2>数据新鲜度</h2>'
+    +'<div class="fresh"><span>每日成交</span><b>截至 '+d.label+'</b></div>'
+    +'<div class="fresh"><span>周度成交</span><b>截至 '+w.label+'</b></div>'
+    +'<div class="fresh"><span>月度成交</span><b>'+m.label+'</b></div>'
+    +'<div class="fresh"><span>热门小区榜</span><b>'+DEAL_DATA.hotMonth+'</b></div>'
+    +'<div class="fresh" style="border-bottom:0"><span>下次自动更新</span><b>每日 09:40</b></div>'
+    +'<div class="note" style="margin-top:8px">数据更新于 '+DEAL_DATA.updatedAt+'。源头：苏州市房地产市场和交易管理中心网签公开信息（市区六区）；每日房天下网签日报，周/月安易胜汇总，交叉验证克而瑞、贝壳、冰山指数。网签有备案滞后。</div></div>';
+}
+function placeholderCard(){
+  return '<div class="card"><h2>接入中</h2><div class="note">'
+    +'区域成交对比（六区新房/二手量价）— 待接官方网签区域明细<br>'
+    +'新房项目成交榜 — 待接克而瑞苏州项目榜<br>'
+    +'价格段 / 面积段分布 — 待接贝壳成交结构数据<br>'
+    +'以上有真实数据源后自动补齐，不编造数字。'
+    +'</div></div>';
 }
 function renderHome(){
-  $("#p-home").innerHTML=segHTML()+latestCards()
-    +'<div class="card"><h2>12月二手房进度</h2><div class="meta">'
-    +'累计网签 <b>'+fmt(DEAL_DATA.decProgress.usedCum)+' 套</b>（'+DEAL_DATA.decProgress.usedCumNote+'）<br>'
-    +'挂牌量 '+DEAL_DATA.decProgress.listings+'（'+DEAL_DATA.decProgress.listingsNote+'）<br>'
-    +'挂牌均价 '+fmt(DEAL_DATA.decProgress.listPrice)+' 元/㎡（'+DEAL_DATA.decProgress.listPriceNote+'）'
-    +'</div></div>'+sourceCard();
-  refreshUpdateInfo();
+  $("#p-home").innerHTML=marketRead()+segHTML()+duoCards()+trendCard()+digestCard()+freshCard()+placeholderCard();
 }
 function renderSide(kind){
   const isNew=kind==="new";
-  let html=segHTML();
+  const name=isNew?"新房":"二手房";
+  let html=segHTML()+duoCards();
   if(dim==="day"){
     const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
-    html+='<div class="card"><div class="klabel">'+(isNew?"新房":"二手房")+' · '+d.label+' 单日</div>'
-      +'<div class="big">'+(isNew?d.newUnits:d.usedUnits)+'<small> 套</small></div>'
-      +'<div class="meta">成交面积 '+fmt(isNew?d.newArea:d.usedArea)+' ㎡ · 环比昨日 '+chg(isNew?d.newChg:d.usedChg)+'</div></div>'
-      +'<div class="card"><h2>近14日（已录入）</h2>'+bars(DEAL_DATA.daily,isNew?"newUnits":"usedUnits",!isNew)
+    html+='<div class="card"><h2>'+name+'近14日（已录入）</h2>'+bars(DEAL_DATA.daily,isNew?"newUnits":"usedUnits",!isNew)
       +'<table><tr><th>日期</th><th>套数</th><th>面积㎡</th></tr>'
       +DEAL_DATA.daily.slice().reverse().map(x=>'<tr><td>'+x.label+'</td><td>'+(isNew?x.newUnits:x.usedUnits)+'</td><td>'+fmt(isNew?x.newArea:x.usedArea)+'</td></tr>').join("")
       +'</table><div class="note" style="margin-top:8px">'+DEAL_DATA.dailyNote+'</div></div>';
   }else if(dim==="week"){
     const w=DEAL_DATA.weekly,last=w[w.length-1];
-    html+='<div class="card"><div class="klabel">'+(isNew?"新房":"二手房")+' · '+last.label+'</div>'
-      +'<div class="big">'+fmt(isNew?last.newUnits:last.usedUnits)+'<small> 套</small></div>'
-      +'<div class="meta">'+last.range+' · 成交面积 '+fmt(isNew?last.newArea:last.usedArea)+' ㎡ · 日均约 '+Math.round((isNew?last.newUnits:last.usedUnits)/7)+' 套</div></div>'
-      +'<div class="card"><h2>近8周（已录入）</h2>'+bars(w.map(x=>({label:x.label.replace("11月",""),v:isNew?x.newUnits:x.usedUnits})),"v",!isNew)
+    html+='<div class="card"><h2>'+name+'近8周（已录入）</h2>'
+      +'<div class="meta">最近周日均约 '+Math.round((isNew?last.newUnits:last.usedUnits)/7)+' 套 · 成交面积 '+fmt(isNew?last.newArea:last.usedArea)+' ㎡</div>'
+      +bars(w.map(x=>({label:x.label.replace("11月",""),v:isNew?x.newUnits:x.usedUnits})),"v",!isNew)
       +'<table><tr><th>周</th><th>套数</th><th>面积㎡</th></tr>'
       +w.slice().reverse().map(x=>'<tr><td>'+x.label+'</td><td>'+fmt(isNew?x.newUnits:x.usedUnits)+'</td><td>'+fmt(isNew?x.newArea:x.usedArea)+'</td></tr>').join("")
       +'</table><div class="note" style="margin-top:8px">'+DEAL_DATA.weeklyNote+'</div></div>';
   }else{
     const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
-    html+='<div class="card"><div class="klabel">'+(isNew?"新房":"二手房")+' · '+m.label+'</div>'
-      +'<div class="big">'+fmt(isNew?m.aysNew:m.aysUsed)+'<small> 套</small></div>'
-      +'<div class="meta">安易胜网签口径 · 日均约 '+Math.round((isNew?m.aysNew:m.aysUsed)/30)+' 套</div></div>'
-      +'<div class="card"><h2>双口径对照</h2><table><tr><th>口径</th><th>套数</th><th>面积</th></tr>'
+    html+='<div class="card"><h2>'+name+'双口径对照 · '+m.label+'</h2>'
+      +'<div class="meta">安易胜口径日均约 '+Math.round((isNew?m.aysNew:m.aysUsed)/30)+' 套</div>'
+      +'<table><tr><th>口径</th><th>套数</th><th>面积</th></tr>'
       +'<tr><td>安易胜（网签汇总）</td><td>'+fmt(isNew?m.aysNew:m.aysUsed)+'</td><td>—</td></tr>'
       +'<tr><td>房天下（'+(isNew?"成交":"过户")+'）</td><td>'+fmt(isNew?m.fangNew:m.fangUsed)+'</td><td>'+(isNew?"21.5万㎡":"57.5万㎡")+'</td></tr></table>'
-      +(isNew?'<div class="note" style="margin-top:8px">可售库存与区域分布数据接入中，有真实数据后补齐。</div>'
-             :'<div class="note" style="margin-top:8px">11月二手参考均价 20,978 元/㎡（房天下口径）；12月挂牌均价 '+fmt(DEAL_DATA.decProgress.listPrice)+' 元/㎡（房天下研究院12月第3周）。挂牌量 '+DEAL_DATA.decProgress.listings+'。</div>')
+      +(isNew?'<div class="note" style="margin-top:8px">新房可售库存与区域分布数据接入中，有真实数据后补齐。</div>'
+             :'<div class="note" style="margin-top:8px">11月二手参考均价 20,978 元/㎡（房天下口径）；12月挂牌均价 '+fmt(DEAL_DATA.decProgress.listPrice)+' 元/㎡（房天下研究院12月第3周）；挂牌量 '+DEAL_DATA.decProgress.listingsLabel+'。</div>')
       +'</div>';
+    if(!isNew)html+=digestCard();
   }
+  html+=freshCard();
   $(isNew?"#p-new":"#p-used").innerHTML=html;
+}
+function rankCardHTML(x,i,region){
+  return '<div class="rankcard"><div class="rankhead"><div class="rankbadge'+(i<3?" top":"")+'">'+(i+1)+'</div>'
+    +'<div><div class="rankname">'+x.name+'</div><div class="rankarea">'+x.area+'</div></div>'
+    +'<div class="rankbtns"><button class="star'+(isFav(x.name)?" on":"")+'" onclick="toggleFav(\''+x.name+'\')" aria-label="关注">★</button>'
+    +'<button class="share" onclick="shareHot(\''+region+'\','+i+')">转发</button></div></div>'
+    +'<div class="rankmetrics"><div><b>'+x.units+'套</b><span>月成交</span></div>'
+    +'<div><b>'+x.price+'</b><span>成交均价/㎡</span></div>'
+    +'<div><b>'+x.total+'</b><span>套均总价</span></div>'
+    +'<div><b>'+x.cycle+'</b><span>平均周期</span></div></div></div>';
 }
 function renderHot(){
   const regions=Object.keys(DEAL_DATA.hot);
-  const list=DEAL_DATA.hot[hotRegion]||[];
+  let list=(DEAL_DATA.hot[hotRegion]||[]).map((x,i)=>({x:x,i:i}));
+  if(hotQuery)list=list.filter(o=>o.x.name.indexOf(hotQuery)>=0||o.x.area.indexOf(hotQuery)>=0);
   let html='<div class="card"><div class="monthrow"><div><div class="note">统计月份</div><div class="m">'+DEAL_DATA.hotMonth+'</div></div>'
-    +'<div class="note" style="text-align:right">'+DEAL_DATA.hotMonth+' · '+hotRegion+'<br>成交量 TOP10</div></div></div>'
-    +'<div class="regiontabs">'+regions.map(r=>'<button class="'+(r===hotRegion?"on":"")+'" onclick="setRegion(\''+r+'\')">'+r+'</button>').join("")+'</div>';
+    +'<div class="note" style="text-align:right">'+DEAL_DATA.hotMonth+' · '+hotRegion+'<br>二手成交量 TOP10</div></div></div>'
+    +'<div class="regiontabs">'+regions.map(r=>'<button class="'+(r===hotRegion?"on":"")+'" onclick="setRegion(\''+r+'\')">'+r+'</button>').join("")+'</div>'
+    +'<input class="search" placeholder="搜索小区名或板块" value="'+hotQuery+'" oninput="setHotQuery(this.value)">';
   if(!list.length){
-    html+='<div class="card"><div class="empty">'+hotRegion+'热门小区数据接入中<br>有真实成交数据后自动补齐，不编造排名</div></div>';
+    html+='<div class="card"><div class="empty">'+(hotQuery?"没有匹配的小区":hotRegion+"热门小区数据接入中<br>有真实成交数据后自动补齐，不编造排名")+'</div></div>';
   }else{
-    html+=list.map((x,i)=>
-      '<div class="rankcard"><div class="rankhead"><div class="rankbadge'+(i<3?" top":"")+'">'+(i+1)+'</div>'
-      +'<div><div class="rankname">'+x.name+'</div><div class="rankarea">'+x.area+'</div></div>'
-      +'<button class="share" onclick="shareHot('+i+')">转发</button></div>'
-      +'<div class="rankmetrics"><div><b>'+x.units+'套</b><span>月成交</span></div>'
-      +'<div><b>'+x.price+'</b><span>成交均价/㎡</span></div>'
-      +'<div><b>'+x.total+'</b><span>套均总价</span></div>'
-      +'<div><b>'+x.cycle+'</b><span>平均周期</span></div></div></div>').join("");
+    html+=list.map(o=>rankCardHTML(o.x,o.i,hotRegion)).join("");
   }
-  html+='<div class="card"><div class="note">'+DEAL_DATA.hotNote+'<br>热门小区以月度统计为主；周度小区数据待接入。</div></div>';
+  html+='<div class="card"><div class="note">'+DEAL_DATA.hotNote+'<br>热门小区为二手小区月度榜；周度小区数据待接入。点 ★ 关注后在「关注」页查看。</div></div>';
   $("#p-hot").innerHTML=html;
+  const inp=$("#p-hot .search");
+  if(inp&&hotQuery){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}
 }
 function setRegion(r){hotRegion=r;renderHot();}
-function shareHot(i){
-  const x=DEAL_DATA.hot[hotRegion][i];
-  const text="【苏州热门二手房】"+DEAL_DATA.hotMonth+"·"+hotRegion+"成交量TOP"+(i+1)+"："+x.name+"（"+x.area+"），月成交"+x.units+"套，成交均价"+x.price+"/㎡，套均总价"+x.total+"，平均周期"+x.cycle+"。";
+function setHotQuery(v){hotQuery=v.trim();renderHot();}
+function copyText(text){
   if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(text);}
   else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("已复制，可粘贴转发");}
 }
+function shareHot(region,i){
+  const x=DEAL_DATA.hot[region][i];
+  copyText("【苏州住宅 · 热门二手房】"+DEAL_DATA.hotMonth+"·"+region+"成交量TOP"+(i+1)+"："+x.name+"（"+x.area+"），月成交"+x.units+"套，成交均价"+x.price+"/㎡，套均总价"+x.total+"，平均周期"+x.cycle+"。");
+}
+function marketText(){
+  const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
+  const w=DEAL_DATA.weekly,last=w[w.length-1],prev=w[w.length-2];
+  const m=DEAL_DATA.monthly[DEAL_DATA.monthly.length-1];
+  return "【苏州住宅 · 成交行情】\n"
+    +"最近单日 "+d.label+"：新房 "+d.newUnits+" 套、二手 "+d.usedUnits+" 套（房天下网签日报）\n"
+    +"最近周 "+last.label+"：新房 "+last.newUnits+" 套、二手 "+fmt(last.usedUnits)+" 套（安易胜·官方网签汇总）\n"
+    +m.label+"：新房 "+fmt(m.aysNew)+" 套、二手 "+fmt(m.aysUsed)+" 套（安易胜口径）\n"
+    +"12月二手累计网签 "+fmt(DEAL_DATA.decProgress.usedCum)+" 套，同比 +"+DEAL_DATA.decProgress.usedCumYoY+"%（冰山指数口径）\n"
+    +"数据更新于 "+DEAL_DATA.updatedAt+"，口径见苏州住宅 App。";
+}
+function renderFav(){
+  let cards="";
+  Object.keys(DEAL_DATA.hot).forEach(region=>{
+    (DEAL_DATA.hot[region]||[]).forEach((x,i)=>{
+      if(isFav(x.name))cards+=rankCardHTML(x,i,region);
+    });
+  });
+  $("#p-fav").innerHTML='<div class="card"><h2>关注的小区</h2>'
+    +(cards?'<div class="note">'+DEAL_DATA.hotMonth+'二手成交榜数据，点 ★ 取消关注。</div></div>'+cards
+           :'<div class="empty">还没有关注的小区<br>到「热门小区」点 ★ 添加</div></div>')
+    +'<div class="card"><h2>今日行情转发</h2><div class="note">一键复制成交行情文本，发朋友圈或客户群。</div>'
+    +'<button class="btn gold" style="margin-top:12px" onclick="copyText(marketText())">复制今日行情文本</button></div>'
+    +'<div class="card"><h2>联网更新</h2><div class="note" id="updInfo">内容版本检查中…</div>'
+    +'<button class="btn" style="margin-top:12px" onclick="manualUpdate()">检查更新</button></div>'
+    +freshCard();
+  refreshUpdateInfo();
+}
 const TABS=[
-  ["p-home","成交总览",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'],
+  ["p-home","首页",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'],
   ["p-new","新房",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>'],
   ["p-used","二手房",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7M6 9v11h12V9"/></svg>'],
-  ["p-hot","热门小区",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg>']
+  ["p-hot","热门小区",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg>'],
+  ["p-fav","关注",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.7-9 9-9 9z"/></svg>']
 ];
 let cur="p-home";
 function goTab(id){
@@ -257,7 +375,7 @@ function goTab(id){
   if(window.AndroidBridge&&AndroidBridge.setCurrentPage)AndroidBridge.setCurrentPage(id);
 }
 window.goTab=goTab;
-function renderAll(){renderHome();renderSide("new");renderSide("used");renderHot();}
+function renderAll(){renderHome();renderSide("new");renderSide("used");renderHot();renderFav();}
 function refreshUpdateInfo(){
   const el=$("#updInfo");if(!el)return;
   try{
@@ -268,7 +386,7 @@ function refreshUpdateInfo(){
       return;
     }
   }catch(e){}
-  el.textContent="内容版本 2026.12.26-1（网页预览）";
+  el.textContent="内容版本 2026.12.26-2（网页预览）";
 }
 function manualUpdate(){
   if(window.AndroidBridge&&AndroidBridge.checkUpdate)AndroidBridge.checkUpdate();

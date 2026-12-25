@@ -1,6 +1,6 @@
-# 苏州每日成交 · 内容包
+# 苏州住宅 · 内容包
 
-App「苏州每日成交」(com.meng.suzhoudeals) 的联网更新内容包，经 jsDelivr CDN 分发。
+App「苏州住宅」(com.meng.suzhoudeals) 的联网更新内容包，经 jsDelivr CDN 分发。
 
 ## 更新流程
 1. 改 `index.html` 里 `DEAL_DATA` 数据对象（每日滚动近30日、周度近8周、月度与热门小区）

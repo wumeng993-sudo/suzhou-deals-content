@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "versionName": "2026.12.26-2",
+  "version": 3,
+  "versionName": "2026.12.26-3",
   "url": "https://cdn.jsdelivr.net/gh/wumeng993-sudo/suzhou-deals-content@main/index.html",
-  "notes": "苏州住宅改版：首页行情速读、新房/二手房双模块、热门小区、关注与行情转发"
+  "notes": "苏州楼市数据中心：接入房哨兵接口，12-25新房77/二手238、12月累计与去化周期信号"
 }

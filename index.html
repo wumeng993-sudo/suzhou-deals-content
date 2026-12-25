@@ -99,9 +99,12 @@ const DEAL_DATA = {
     {date:"11-24", label:"11/24", newUnits:63,  newArea:8907.5,  usedUnits:266, usedArea:null},
     {date:"11-25", label:"11/25", newUnits:70,  newArea:11018.7, usedUnits:309, usedArea:null},
     {date:"11-27", label:"11/27", newUnits:95,  newArea:14273,   usedUnits:299, usedArea:32863.7},
-    {date:"12-01", label:"12/01", newUnits:62,  newArea:9647.6,  usedUnits:224, usedArea:26256.7, newChg:-49.6, usedChg:-31.3}
+    {date:"12-01", label:"12/01", newUnits:62,  newArea:9647.6,  usedUnits:224, usedArea:26256.7, newChg:-49.6, usedChg:-31.3},
+    {date:"12-24", label:"12/24", newUnits:76,  newArea:null,    usedUnits:259, usedArea:null, src:"房哨兵"},
+    {date:"12-25", label:"12/25", newUnits:77,  newArea:null,    usedUnits:238, usedArea:null, src:"房哨兵"}
   ],
-  dailyNote: "单日为房天下苏州网签日报口径；12-02 之后单日数据公开渠道暂未抓到，每日 09:40 自动补齐，不编造。",
+  sentinel: {date:"2026-12-25", newUnits:77, usedUnits:238, monthLabel:"2026年12月", monthNew:1339, monthUsed:5155, passedDays:25, totalDays:31, cycle:20.9, phase:"防守期", note:"房哨兵第三方监测（公开接口），以住建部门官方公开数据为主，待官方原表核对"},
+  dailyNote: "单日：11月为房天下苏州网签日报口径，12/24-12/25 为房哨兵监测值（待官方核对）；每4小时自动检查补齐，不编造。",
   weekly: [
     {label:"11月第2周", range:"11/02-11/08", newUnits:305, newArea:43600, usedUnits:1513, usedArea:164600},
     {label:"11月第3周", range:"11/09-11/15", newUnits:376, newArea:61300, usedUnits:1419, usedArea:158100},
@@ -237,6 +240,19 @@ function digestCard(){
     +'挂牌均价 '+fmt(DEAL_DATA.decProgress.listPrice)+' 元/㎡（房天下研究院12月第3周）</div>'
     +'<div class="note" style="margin-top:8px">估算值，非官方数据；挂牌量为冰山指数转述口径，成交量随月份波动，去化周期随之变化。</div></div>';
 }
+
+function dataCenter(){
+  const sn=DEAL_DATA.sentinel; if(!sn) return "";
+  const pct=Math.round(sn.passedDays/sn.totalDays*100);
+  const ratio=(sn.usedUnits/sn.newUnits).toFixed(1);
+  return '<div class="card"><h2>苏州楼市数据中心</h2>'
+    +'<div class="read">'+sn.date+' 新房住宅网签 <b>'+sn.newUnits+' 套</b>、二手住宅 <b>'+sn.usedUnits+' 套</b>，二手约为新房 '+ratio+' 倍。'
+    +sn.monthLabel+'累计新房 '+fmt(sn.monthNew)+' 套、二手 '+fmt(sn.monthUsed)+' 套（'+sn.passedDays+'/'+sn.totalDays+' 天）。'
+    +'二手去化周期 '+sn.cycle+' 个月，房哨兵模型阶段：<b>'+sn.phase+'</b>（模型信号，非投资建议）。</div>'
+    +'<div class="meta" style="margin-top:8px">月度进度 '+pct+'%</div>'
+    +'<div style="height:8px;background:#e8e2d5;border-radius:4px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+pct+'%;background:#1f4d3a"></div></div>'
+    +'<div class="note">'+sn.note+'。口径：市区六区（姑苏/吴中/高新/相城/园区/吴江）与含昆山、常熟、太仓、张家港的全市口径不混用。官方主源：苏州市住建局新房销售管理系统、二手房即时成交信息；第三方校验：房哨兵、苏有家日报、安易胜、房天下。分区排名待官方分区明细接入。</div></div>';
+}
 function freshCard(){
   const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
   const w=DEAL_DATA.weekly[DEAL_DATA.weekly.length-1];
@@ -258,7 +274,7 @@ function placeholderCard(){
     +'</div></div>';
 }
 function renderHome(){
-  $("#p-home").innerHTML=marketRead()+segHTML()+duoCards()+trendCard()+digestCard()+freshCard()+placeholderCard();
+  $("#p-home").innerHTML=dataCenter()+marketRead()+segHTML()+duoCards()+trendCard()+digestCard()+freshCard()+placeholderCard();
 }
 function renderSide(kind){
   const isNew=kind==="new";

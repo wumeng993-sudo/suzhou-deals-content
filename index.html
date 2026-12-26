@@ -125,6 +125,62 @@ const DEAL_DATA = {
     ],
     "姑苏": [], "吴中": [], "相城": [], "吴江": []
   },
+
+  monthlySeries: [
+    {m:"2026-05", newU:1748, usedU:6442, note:"市区，住建数据转述；二手同比+26.5%"},
+    {m:"2026-08", newU:1099, usedU:5299, note:"主城六区转述，与安易胜9月环比反推互证"},
+    {m:"2026-09", newU:1699, newA:"23.92万㎡", newYoY:"+5.0%", usedU:5504, usedA:"60.59万㎡", usedYoY:"+32.1%", note:"安易胜月报·六区"},
+    {m:"2026-10", newU:2021, newA:"28.06万㎡", newYoY:"-9.6%", usedU:5089, usedA:"55.41万㎡", usedYoY:"+40.6%", note:"安易胜月报·六区"},
+    {m:"2026-11", newU:1755, newA:"25.41万㎡", newYoY:"+175.5%", usedU:6207, usedA:"68.68万㎡", usedYoY:"+37.8%", note:"安易胜月报·六区；房天下口径新房1484/二手5178并列"},
+    {m:"2026-12*", newU:1339, usedU:5155, note:"截至12/25房哨兵累计，整月未完"}
+  ],
+  annual: [
+    {y:"2025全年", newT:"新房成交约280万㎡（同比-35%，克而瑞30城，套数未公开）", usedT:"二手57,970套（同比约-5%，克而瑞苏州·市区）"},
+    {y:"2026上半年", newT:"新房8,713套/129.4万㎡，均价27,576元/㎡，供求比0.90（克而瑞·六区）", usedT:"二手33,091套，月均5,515，为新房3.82倍（克而瑞·六区）"},
+    {y:"2026年至今*", newT:"新房约19,154套（1-8月12,340+9-11月安易胜+12月房哨兵拼接推导，非官方）", usedT:"二手超66,000套（拼接推导下限，已超2025全年57,970套）"}
+  ],
+  inventory: "11月末六区：新房可售4.18万套/623.24万㎡（环比-2.21%）；二手挂牌8.18万套（环比-1.91%、同比-18.91%）。安易胜口径。克而瑞称11月新房去化周期28.4个月（新房库存口径，与二手20.9个月不同）。",
+  districtNewOct: [
+    {r:"相城区", area:"10.11万㎡", price:19124, supply:"5.85万㎡", champ:"中铁建花语云萃华庭 67套"},
+    {r:"吴中区", area:"5.18万㎡", price:20971, supply:"3.57万㎡", champ:"金融街融悦沁庭 43套"},
+    {r:"高新区", area:"3.86万㎡", price:27083, supply:"0.79万㎡", champ:"仁恒澜庭叙 32套"},
+    {r:"吴江区", area:"3.67万㎡", price:18492, supply:"5.87万㎡", champ:"天健泓悦府 68套（市区套数冠军）"},
+    {r:"工业园区", area:"2.87万㎡", price:49283, supply:"1.59万㎡", champ:"凤起潮鸣 29套/3.32亿"},
+    {r:"姑苏区", area:"1.45万㎡", price:37711, supply:"2.74万㎡", champ:"金茂满元 46套"}
+  ],
+  districtPriceDec: [
+    {r:"工业园区", used:33143, usedChg:"-3.97%", newP:35521},
+    {r:"姑苏区", used:24343, usedChg:"-3.20%", newP:34729},
+    {r:"高新区", used:22220, usedChg:"-4.09%", newP:27110},
+    {r:"吴中区", used:17007, usedChg:"-0.83%", newP:24428},
+    {r:"相城区", used:15675, usedChg:"-3.82%", newP:28504},
+    {r:"吴江区", used:11732, usedChg:"-3.80%", newP:18737},
+    {r:"昆山（县级市）", used:17407, usedChg:"-3.16%", newP:18383},
+    {r:"太仓（县级市）", used:12591, usedChg:"-3.45%", newP:null},
+    {r:"常熟（县级市）", used:11669, usedChg:"-3.13%", newP:null},
+    {r:"张家港（县级市）", used:10720, usedChg:"-3.01%", newP:null}
+  ],
+  hotParkNov: [
+    {name:"雅戈尔系列", area:"园区 · 星湾（系列合计）", units:21},
+    {name:"玲珑湾系列", area:"园区 · 星湾（系列合计，今年累计149套）", units:17},
+    {name:"海尚壹品", area:"园区 · 景城/湖东", units:12},
+    {name:"中海星湖国际", area:"园区 · 景城", units:11},
+    {name:"湖滨一号", area:"园区 · 星湾", units:8},
+    {name:"中央景城", area:"园区 · 景城", units:7},
+    {name:"绿地华尔道", area:"园区 · 景城", units:5},
+    {name:"翡翠国际", area:"园区 · 景城", units:3},
+    {name:"紫荆苑", area:"园区 · 景城", units:3},
+    {name:"和风雅致", area:"园区 · 星湾", units:2},
+    {name:"万科朗拾", area:"园区 · 景城", units:2},
+    {name:"星汇", area:"园区 · 星湾", units:1}
+  ],
+  newProjects: [
+    {name:"绿城玫瑰园Ⅱ期", area:"园区 · 双湖", note:"2026年1-11月江苏/苏州新房销售金额榜首（中指研究院）；备案均价约86,500元/㎡"},
+    {name:"凤起潮鸣", area:"园区", note:"1-11月800-2800万总价段金额/套数/面积三冠（亿翰智库）；10月29套/3.32亿"},
+    {name:"建发璟园", area:"姑苏区", note:"1-11月姑苏区成交套数/面积/金额三冠，洋房11个月售罄（观点网）"},
+    {name:"虎丘江南里", area:"相城 · 黄桥", note:"1-11月全市别墅成交面积/套数双榜TOP2（克而瑞）；11月劲销7,000万，网签60套，备案均价35,519元/㎡"},
+    {name:"相城区（分区）", area:"相城区", note:"11月新房成交639套、均价约21,090元/㎡（房天下，单源待交叉）"}
+  ],
   hotNote: "新区数据来源：用户截图（2026年12月，成交量TOP10前4名，第5名起截图截断未录入）。其他区域数据接入中。"
 };
 /* ===== 数据区结束 ===== */
@@ -253,6 +309,35 @@ function dataCenter(){
     +'<div style="height:8px;background:#e8e2d5;border-radius:4px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:'+pct+'%;background:#1f4d3a"></div></div>'
     +'<div class="note">'+sn.note+'。口径：市区六区（姑苏/吴中/高新/相城/园区/吴江）与含昆山、常熟、太仓、张家港的全市口径不混用。官方主源：苏州市住建局新房销售管理系统、二手房即时成交信息；第三方校验：房哨兵、苏有家日报、安易胜、房天下。分区排名待官方分区明细接入。</div></div>';
 }
+
+function monthlyCard(){
+  return '<div class="card"><h2>月度成交总结（市区六区）</h2><table><tr><th>月份</th><th>新房套</th><th>二手套</th></tr>'
+    +DEAL_DATA.monthlySeries.map(x=>'<tr><td>'+x.m+'</td><td>'+fmt(x.newU)+(x.newYoY?'<br><span class="note">同比'+x.newYoY+'</span>':"")+'</td><td>'+fmt(x.usedU)+(x.usedYoY?'<br><span class="note">同比'+x.usedYoY+'</span>':"")+'</td></tr>').join("")
+    +'</table><div class="note" style="margin-top:8px">9-11月安易胜月报（官方网签汇总·六区）：9月新房23.92万㎡/二手60.59万㎡，10月28.06/55.41万㎡，11月25.41/68.68万㎡。11月房天下口径新房1,484套/二手过户5,178套、参考均价新房24,135元/㎡二手20,978元/㎡，与安易胜并列不混算。12月*截至12/25房哨兵累计。2026年1-4月、7月单月公开月报查不到，不编造。</div></div>';
+}
+function annualCard(){
+  return '<div class="card"><h2>年度成交总结</h2>'
+    +DEAL_DATA.annual.map(x=>'<div class="fresh" style="display:block"><b>'+x.y+'</b><br><span class="note">'+x.newT+'<br>'+x.usedT+'</span></div>').join("")
+    +'<div class="note" style="margin-top:8px">'+DEAL_DATA.inventory+'</div></div>';
+}
+function districtCard(){
+  return '<div class="card"><h2>分区新房成交 · 2026年10月（克而瑞）</h2><table><tr><th>区</th><th>成交面积</th><th>成交均价</th></tr>'
+    +DEAL_DATA.districtNewOct.map(x=>'<tr><td>'+x.r+'</td><td>'+x.area+'</td><td>'+fmt(x.price)+'元/㎡</td></tr>').join("")
+    +'</table><div class="note" style="margin-top:8px">六区合计27.13万㎡（环比+23.29%）、均价24,748元/㎡。各区套数冠军：'+DEAL_DATA.districtNewOct.map(x=>x.r+" "+x.champ).join("；")+'。11月分区套数公开渠道仅相城639套，其余五区待接入。</div></div>'
+    +'<div class="card"><h2>分区参考均价 · 2026年12月（房天下）</h2><table><tr><th>区</th><th>二手参考</th><th>新房参考</th></tr>'
+    +DEAL_DATA.districtPriceDec.map(x=>'<tr><td>'+x.r+'</td><td>'+fmt(x.used)+'元/㎡<br><span class="note">环比'+x.usedChg+'</span></td><td>'+(x.newP?fmt(x.newP)+'元/㎡':"—")+'</td></tr>').join("")
+    +'</table><div class="note" style="margin-top:8px">挂牌参考口径，非成交价。六区二手成交分区套数公开渠道查不到，待官方分区明细；县级市单列不混入六区。</div></div>';
+}
+function projectCard(){
+  return '<div class="card"><h2>新房热门项目（1-11月累计榜）</h2>'
+    +DEAL_DATA.newProjects.map((x,i)=>'<div class="fresh" style="display:block"><b>'+(i+1)+'. '+x.name+'</b> <span class="note">'+x.area+'</span><br><span class="note">'+x.note+'</span></div>').join("")
+    +'<div class="note" style="margin-top:8px">单月项目套数TOP20为克而瑞付费/图片榜，公开渠道查不到完整榜，不凑数编造；有公开榜后自动补齐。</div></div>';
+}
+function hotParkCard(){
+  return '<div class="card"><h2>园区学区二手成交榜 · 2026年11月</h2><table><tr><th>#</th><th>小区</th><th>成交</th></tr>'
+    +DEAL_DATA.hotParkNov.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.name+'<br><span class="note">'+x.area+'</span></td><td>'+x.units+'套</td></tr>').join("")
+    +'</table><div class="note" style="margin-top:8px">口径：园区星湾+景城学区（现代大道以北、玲珑湾以东、白塘以西70年住宅），11月合计92套。全市六区小区TOP20完整榜在贝壳/克而瑞付费或小程序内，公开渠道查不到；新区12月榜见上方分区页，其余区待接入，绝不编造排名。</div></div>';
+}
 function freshCard(){
   const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];
   const w=DEAL_DATA.weekly[DEAL_DATA.weekly.length-1];
@@ -274,7 +359,7 @@ function placeholderCard(){
     +'</div></div>';
 }
 function renderHome(){
-  $("#p-home").innerHTML=dataCenter()+marketRead()+segHTML()+duoCards()+trendCard()+digestCard()+freshCard()+placeholderCard();
+  $("#p-home").innerHTML=dataCenter()+marketRead()+segHTML()+duoCards()+trendCard()+monthlyCard()+annualCard()+districtCard()+digestCard()+freshCard();
 }
 function renderSide(kind){
   const isNew=kind==="new";
@@ -306,7 +391,7 @@ function renderSide(kind){
       +'</div>';
     if(!isNew)html+=digestCard();
   }
-  html+=freshCard();
+  html+=monthlyCard()+annualCard()+districtCard()+(isNew?projectCard():hotParkCard())+freshCard();
   $(isNew?"#p-new":"#p-used").innerHTML=html;
 }
 function rankCardHTML(x,i,region){
@@ -332,7 +417,7 @@ function renderHot(){
   }else{
     html+=list.map(o=>rankCardHTML(o.x,o.i,hotRegion)).join("");
   }
-  html+='<div class="card"><div class="note">'+DEAL_DATA.hotNote+'<br>热门小区为二手小区月度榜；周度小区数据待接入。点 ★ 关注后在「关注」页查看。</div></div>';
+  html+=hotParkCard()+'<div class="card"><div class="note">'+DEAL_DATA.hotNote+'<br>热门小区为二手小区月度榜；周度小区数据待接入。点 ★ 关注后在「关注」页查看。</div></div>';
   $("#p-hot").innerHTML=html;
   const inp=$("#p-hot .search");
   if(inp&&hotQuery){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}

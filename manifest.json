@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "versionName": "2026.12.26-5",
+  "version": 6,
+  "versionName": "2026.12.26-6",
   "url": "https://raw.githubusercontent.com/wumeng993-sudo/suzhou-deals-content/main/index.html",
-  "notes": "详实版：月度/年度总结、六区分区量价、园区学区二手榜、新房热门项目"
+  "notes": "接入官方二手房即时成交（交易管理中心分区盘中数据）"
 }

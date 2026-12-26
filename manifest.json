@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "versionName": "2026.12.26-3",
-  "url": "https://cdn.jsdelivr.net/gh/wumeng993-sudo/suzhou-deals-content@main/index.html",
-  "notes": "苏州楼市数据中心：接入房哨兵接口，12-25新房77/二手238、12月累计与去化周期信号"
+  "version": 4,
+  "versionName": "2026.12.26-4",
+  "url": "https://raw.githubusercontent.com/wumeng993-sudo/suzhou-deals-content/main/index.html",
+  "notes": "更新通道切换至GitHub直连，修复CDN缓存导致数据滞后；含12-25新房77二手238"
 }

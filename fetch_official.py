@@ -15,7 +15,21 @@ try:
 except Exception as e:
     out['official_clf']={'error':str(e)}
 try:
-    out['sentinel']=json.loads(get('https://api.housingsentinel.cn/api/v1/cities/suzhou/card'))
+    try:
+    s2=get('http://spf.szfcweb.com/szfcweb/DataSerach/XSFWINFO.aspx')
+    t2=re.sub(r'<script.*?</script>','',s2,flags=re.S); t2=re.sub(r'<style.*?</style>','',t2,flags=re.S)
+    t2=html.unescape(re.sub(r'<[^>]+>',' ',t2)); t2=re.sub(r'\s+',' ',t2)
+    out['official_spf_new']={'text':t2[:600]}
 except Exception as e:
-    out['sentinel']={'error':str(e)}
+    out['official_spf_new']={'error':str(e)}
+out['sentinel']=json.loads(get('https://api.housingsentinel.cn/api/v1/cities/suzhou/card'))
+except Exception as e:
+    try:
+    s2=get('http://spf.szfcweb.com/szfcweb/DataSerach/XSFWINFO.aspx')
+    t2=re.sub(r'<script.*?</script>','',s2,flags=re.S); t2=re.sub(r'<style.*?</style>','',t2,flags=re.S)
+    t2=html.unescape(re.sub(r'<[^>]+>',' ',t2)); t2=re.sub(r'\s+',' ',t2)
+    out['official_spf_new']={'text':t2[:600]}
+except Exception as e:
+    out['official_spf_new']={'error':str(e)}
+out['sentinel']={'error':str(e)}
 print(json.dumps(out,ensure_ascii=False,indent=1))

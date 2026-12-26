@@ -194,7 +194,7 @@ const DEAL_DATA = {
     {name:"虎丘江南里", area:"相城 · 黄桥", note:"1-11月全市别墅成交面积/套数双榜TOP2（克而瑞）；11月劲销7,000万，网签60套，备案均价35,519元/㎡"},
     {name:"相城区（分区）", area:"相城区", note:"11月新房成交639套、均价约21,090元/㎡（房天下，单源待交叉）"}
   ],
-  officialToday: {date:"2026-12-26", asOf:"08:24", usedTotal:1, usedArea:83.86, districts:[["姑苏区",1,83.86],["吴中区",0,0],["相城区",0,0],["工业园区",0,0],["高新区",0,0],["吴江区",0,0]], note:"苏州市房地产市场和交易管理中心二手房即时成交信息（官方，http://clf.zfcjj.suzhou.gov.cn/xsinfo.aspx），当日盘中累计、随网签实时增加，晚间为当日终值。"},
+  officialToday: {date:"2026-12-26", asOf:"08:24", usedTotal:1, usedArea:83.86, newTotal:0, newArea:0, districts:[["姑苏区",1,83.86],["吴中区",0,0],["相城区",0,0],["工业园区",0,0],["高新区",0,0],["吴江区",0,0]], note:"苏州市房地产市场和交易管理中心二手房即时成交信息（官方，http://clf.zfcjj.suzhou.gov.cn/xsinfo.aspx），当日盘中累计、随网签实时增加，晚间为当日终值。"},
   hotNote: "园区为2026年11月星湾+景城学区成交榜，均价为房天下/安居客/幸福里12月挂牌参考均价（非成交价，含别墅小区偏高），总价为挂牌样本区间；新区为用户截图2026年12月榜前4。其他区域接入中。"
 };
 /* ===== 数据区结束 ===== */
@@ -356,10 +356,10 @@ function hotParkCard(){
 function officialCard(){
   const o=DEAL_DATA.officialToday; if(!o) return "";
   return '<div class="card"><h2>官方即时成交 · 二手房 '+o.date+'</h2>'
-    +'<div class="read">市区合计住宅 <b>'+o.usedTotal+' 套</b> / '+o.usedArea+'㎡（截至 '+o.asOf+' 抓取，盘中累计）</div>'
+    +'<div class="read">二手市区合计住宅 <b>'+o.usedTotal+' 套</b> / '+o.usedArea+'㎡；新房官方即时成交住宅 <b>'+(o.newTotal||0)+' 套</b>（截至 '+o.asOf+' 抓取，盘中累计）</div>'
     +'<table><tr><th>区域</th><th>住宅套数</th><th>面积㎡</th></tr>'
     +o.districts.map(d=>'<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td></tr>').join("")
-    +'</table><div class="note" style="margin-top:8px">'+o.note+'新房官方为商品房销售综合管理/网上房地产项目销控公示，无公开每日汇总表；新房日度以房哨兵监测+安易胜/房天下网签日报交叉，月度以安易胜汇总官方网签为准。</div></div>';
+    +'</table><div class="note" style="margin-top:8px">'+o.note+'新房官方即时成交：苏州市区商品房销售网上管理系统（spf.szfcweb.com），同为六区盘中累计。月度以安易胜汇总官方网签为准。</div></div>';
 }
 function freshCard(){
   const d=DEAL_DATA.daily[DEAL_DATA.daily.length-1];

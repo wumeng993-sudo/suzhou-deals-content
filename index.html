@@ -40,7 +40,7 @@ main{padding:14px 14px 6px;max-width:640px;margin:0 auto}
 .bar.alt{background:linear-gradient(180deg,#d3b578,var(--gold))}
 .barlab{font-size:10.5px;color:var(--mut);margin-top:6px;text-align:center;line-height:1.3}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-td,th{padding:9px 4px;border-bottom:1px solid #efe9da;text-align:right}
+td,th{padding:9px 4px;border-bottom:1px solid #efe9da;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}
 td:first-child,th:first-child{text-align:left}
 th{color:var(--mut);font-weight:500;font-size:12px}
 .regiontabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
@@ -117,7 +117,20 @@ const DEAL_DATA = {
   decProgress: {usedCum:2843, usedCumNote:"12月二手网签累计（冰山指数口径，截至约12月中旬，同比+37%）", usedCumYoY:37, listings:81000, listingsLabel:"约8.1万套", listingsNote:"市区二手挂牌量（冰山指数转述，12月）", listPrice:23774, listPriceNote:"苏州二手挂牌均价 元/㎡（房天下研究院，12月第3周，环比-0.06%）"},
   hotMonth: "2026年12月",
   hot: {
-    "园区": [], "新区": [
+    "园区": [
+      {name:"雅戈尔系列", area:"园区 · 星湾（系列合计）", units:21, price:"2.36-3.53万", total:"230-295万样本", cycle:"88-141㎡"},
+      {name:"玲珑湾系列", area:"园区 · 星湾（今年累计149套）", units:17, price:"4.01-5.02万", total:"538-860万样本", cycle:"142-260㎡"},
+      {name:"海尚壹品", area:"园区 · 景城/湖东", units:12, price:"3.70万", total:"185-368万样本", cycle:"65-136㎡"},
+      {name:"中海星湖国际", area:"园区 · 景城", units:11, price:"4.55万", total:"318-720万样本", cycle:"100-140㎡"},
+      {name:"湖滨一号", area:"园区 · 星湾", units:8, price:"4.81万", total:"348-1240万样本", cycle:"94-248㎡"},
+      {name:"中央景城", area:"园区 · 景城", units:7, price:"3.60万", total:"256-365万样本", cycle:"90-110㎡"},
+      {name:"绿地华尔道", area:"园区 · 景城", units:5, price:"4.69万", total:"272-485万样本", cycle:"88-139㎡"},
+      {name:"翡翠国际", area:"园区 · 景城", units:3, price:"3.36万", total:"360-388万样本", cycle:"102-134㎡"},
+      {name:"紫荆苑", area:"园区 · 景城", units:3, price:"均价待接入", total:"320万样本", cycle:"约101㎡"},
+      {name:"和风雅致", area:"园区 · 星湾", units:2, price:"均价待接入", total:"380-398万样本", cycle:"89-120㎡"},
+      {name:"万科朗拾", area:"园区 · 景城", units:2, price:"5.52万", total:"780-1480万样本", cycle:"152-258㎡"},
+      {name:"星汇", area:"园区 · 星湾", units:1, price:"待接入", total:"待接入", cycle:"待接入"}
+    ], "新区": [
       {name:"合著花园一区", area:"高新 · 科技城", units:8, price:"2.25万", total:"283.46万", cycle:"329.8天"},
       {name:"馨泰花苑", area:"高新 · 狮山", units:6, price:"1.62万", total:"175.5万", cycle:"197.5天"},
       {name:"汇豪国际公寓", area:"高新区 · 狮山", units:6, price:"3.02万", total:"165.65万", cycle:"99.7天"},
@@ -182,7 +195,7 @@ const DEAL_DATA = {
     {name:"相城区（分区）", area:"相城区", note:"11月新房成交639套、均价约21,090元/㎡（房天下，单源待交叉）"}
   ],
   officialToday: {date:"2026-12-26", asOf:"08:24", usedTotal:1, usedArea:83.86, districts:[["姑苏区",1,83.86],["吴中区",0,0],["相城区",0,0],["工业园区",0,0],["高新区",0,0],["吴江区",0,0]], note:"苏州市房地产市场和交易管理中心二手房即时成交信息（官方，http://clf.zfcjj.suzhou.gov.cn/xsinfo.aspx），当日盘中累计、随网签实时增加，晚间为当日终值。"},
-  hotNote: "新区数据来源：用户截图（2026年12月，成交量TOP10前4名，第5名起截图截断未录入）。其他区域数据接入中。"
+  hotNote: "园区为2026年11月星湾+景城学区成交榜，均价为房天下/安居客/幸福里12月挂牌参考均价（非成交价，含别墅小区偏高），总价为挂牌样本区间；新区为用户截图2026年12月榜前4。其他区域接入中。"
 };
 /* ===== 数据区结束 ===== */
 
@@ -410,9 +423,9 @@ function rankCardHTML(x,i,region){
     +'<div class="rankbtns"><button class="star'+(isFav(x.name)?" on":"")+'" onclick="toggleFav(\''+x.name+'\')" aria-label="关注">★</button>'
     +'<button class="share" onclick="shareHot(\''+region+'\','+i+')">转发</button></div></div>'
     +'<div class="rankmetrics"><div><b>'+x.units+'套</b><span>月成交</span></div>'
-    +'<div><b>'+x.price+'</b><span>成交均价/㎡</span></div>'
-    +'<div><b>'+x.total+'</b><span>套均总价</span></div>'
-    +'<div><b>'+x.cycle+'</b><span>平均周期</span></div></div></div>';
+    +'<div><b>'+x.price+'</b><span>参考均价/㎡</span></div>'
+    +'<div><b>'+x.total+'</b><span>总价样本</span></div>'
+    +'<div><b>'+x.cycle+'</b><span>主力面积</span></div></div></div>';
 }
 function renderHot(){
   const regions=Object.keys(DEAL_DATA.hot);

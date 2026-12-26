@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "versionName": "2026.12.26-7",
+  "version": 8,
+  "versionName": "2026.12.26-8",
   "url": "https://raw.githubusercontent.com/wumeng993-sudo/suzhou-deals-content/main/index.html",
-  "notes": "官方即时成交刷新至08:24；含月度年度分区榜单详实版"
+  "notes": "园区热门小区补齐均价总价面积，修复表格对齐"
 }

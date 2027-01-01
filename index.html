@@ -93,7 +93,7 @@ nav button.on:before{content:"";position:absolute;top:0;left:30%;right:30%;heigh
 <script>
 /* ===== 数据区：每日更新只改这个对象 ===== */
 const DEAL_DATA = {
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-01",
   daily: [
     {date:"11-22", label:"11/22", newUnits:18,  newArea:2304.9,  usedUnits:25,  usedArea:null},
     {date:"11-24", label:"11/24", newUnits:63,  newArea:8907.5,  usedUnits:266, usedArea:null},
@@ -108,8 +108,8 @@ const DEAL_DATA = {
     {date:"12-29", label:"12/29", newUnits:109,  newArea:17451.77, usedUnits:209,  usedArea:null, src:"房哨兵（新房与官方终值一致，二手比官方住宅口径205套多4套）"},
     {date:"12-30", label:"12/30", newUnits:65,  newArea:9756.96, usedUnits:220,  usedArea:null, src:"房哨兵（新房与官方终值一致，二手比官方住宅口径216套多4套）"}
   ],
-  sentinel: {date:"2026-12-30", newUnits:65, usedUnits:220, monthLabel:"2026年12月", monthNew:1610, monthUsed:5831, passedDays:30, totalDays:31, cycle:22.1, phase:"防守期", note:"房哨兵第三方监测（公开接口）；12/30新房65套与官方终值一致，二手220套比官方住宅口径216套多4套，口径不同不混算"},
-  dailyNote: "单日：11月为房天下苏州网签日报口径，12/24-12/30 为房哨兵监测值（12/26-12/30已与官方终值交叉核对）；每4小时自动检查补齐，不编造。",
+  sentinel: {date:"2026-12-31", newUnits:150, usedUnits:44, monthLabel:"2026年12月", monthNew:1760, monthUsed:5875, passedDays:31, totalDays:31, cycle:22.3, phase:"防守期", note:"房哨兵第三方监测（公开接口）；12/31新房150套、二手44套均与官方终值一致；12月整月新房1760套、二手5875套"},
+  dailyNote: "单日：11月为房天下苏州网签日报口径，12/24-12/31 为房哨兵监测值（12/26-12/31已与官方终值交叉核对）；每4小时自动检查补齐，不编造。",
   weekly: [
     {label:"11月第2周", range:"11/02-11/08", newUnits:305, newArea:43600, usedUnits:1513, usedArea:164600},
     {label:"11月第3周", range:"11/09-11/15", newUnits:376, newArea:61300, usedUnits:1419, usedArea:158100},
@@ -150,12 +150,12 @@ const DEAL_DATA = {
     {m:"2026-09", newU:1699, newA:"23.92万㎡", newYoY:"+5.0%", usedU:5504, usedA:"60.59万㎡", usedYoY:"+32.1%", note:"安易胜月报·六区"},
     {m:"2026-10", newU:2021, newA:"28.06万㎡", newYoY:"-9.6%", usedU:5089, usedA:"55.41万㎡", usedYoY:"+40.6%", note:"安易胜月报·六区"},
     {m:"2026-11", newU:1755, newA:"25.41万㎡", newYoY:"+175.5%", usedU:6207, usedA:"68.68万㎡", usedYoY:"+37.8%", note:"安易胜月报·六区；房天下口径新房1484/二手5178并列"},
-    {m:"2026-12*", newU:1610, usedU:5831, note:"截至12/30房哨兵累计，整月未完"}
+    {m:"2026-12", newU:1760, usedU:5875, note:"房哨兵整月累计，12/31与官方终值一致"}
   ],
   annual: [
     {y:"2025全年", newT:"新房成交约280万㎡（同比-35%，克而瑞30城，套数未公开）", usedT:"二手57,970套（同比约-5%，克而瑞苏州·市区）"},
     {y:"2026上半年", newT:"新房8,713套/129.4万㎡，均价27,576元/㎡，供求比0.90（克而瑞·六区）", usedT:"二手33,091套，月均5,515，为新房3.82倍（克而瑞·六区）"},
-    {y:"2026年至今*", newT:"新房约19,154套（1-8月12,340+9-11月安易胜+12月房哨兵拼接推导，非官方）", usedT:"二手超66,000套（拼接推导下限，已超2025全年57,970套）"}
+    {y:"2026全年（拼接）", newT:"新房约1.9万套（1-8月12,340+9-11月安易胜+12月房哨兵1760拼接推导，非官方，基数口径待核）", usedT:"二手超66,000套（拼接推导下限，已超2025全年57,970套）"}
   ],
   inventory: "11月末六区：新房可售4.18万套/623.24万㎡（环比-2.21%）；二手挂牌8.18万套（环比-1.91%、同比-18.91%）。安易胜口径。克而瑞称11月新房去化周期28.4个月（新房库存口径，与二手20.9个月不同）。",
   districtNewOct: [
@@ -332,7 +332,7 @@ function dataCenter(){
 function monthlyCard(){
   return '<div class="card"><h2>月度成交总结（市区六区）</h2><table><tr><th>月份</th><th>新房套</th><th>二手套</th></tr>'
     +DEAL_DATA.monthlySeries.map(x=>'<tr><td>'+x.m+'</td><td>'+fmt(x.newU)+(x.newYoY?'<br><span class="note">同比'+x.newYoY+'</span>':"")+'</td><td>'+fmt(x.usedU)+(x.usedYoY?'<br><span class="note">同比'+x.usedYoY+'</span>':"")+'</td></tr>').join("")
-    +'</table><div class="note" style="margin-top:8px">9-11月安易胜月报（官方网签汇总·六区）：9月新房23.92万㎡/二手60.59万㎡，10月28.06/55.41万㎡，11月25.41/68.68万㎡。11月房天下口径新房1,484套/二手过户5,178套、参考均价新房24,135元/㎡二手20,978元/㎡，与安易胜并列不混算。12月*截至12/25房哨兵累计。2026年1-4月、7月单月公开月报查不到，不编造。</div></div>';
+    +'</table><div class="note" style="margin-top:8px">9-11月安易胜月报（官方网签汇总·六区）：9月新房23.92万㎡/二手60.59万㎡，10月28.06/55.41万㎡，11月25.41/68.68万㎡。11月房天下口径新房1,484套/二手过户5,178套、参考均价新房24,135元/㎡二手20,978元/㎡，与安易胜并列不混算。12月房哨兵整月累计。2026年1-4月、7月单月公开月报查不到，不编造。</div></div>';
 }
 function annualCard(){
   return '<div class="card"><h2>年度成交总结</h2>'
